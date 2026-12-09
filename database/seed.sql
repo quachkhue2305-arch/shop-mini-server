@@ -12,8 +12,8 @@ INSERT INTO products (name, price, image_url, description, stock, category_id) V
   ('Chuột không dây', 245000, '/images/chuot.jpg', 'Chuột không dây gọn nhẹ cho bàn làm việc.', 15, 2),
   ('Mũ lưỡi trai cotton', 129000, '/images/mu-luoi-trai.jpg', 'Mũ cotton có lưỡi trai cong.', 18, 4),
   ('Túi tote canvas', 159000, '/images/tui-tote.jpg', 'Túi tote canvas với hai quai dài.', 14, 4),
-  ('Áo khoác nhẹ', 350000, 'https://placehold.co/400x300?text=Ao+khoac', 'Áo khoác có khóa kéo.', 6, 1),
-  ('Loa Bluetooth mini', 320000, 'https://placehold.co/400x300?text=Loa', 'Loa nhỏ gọn dùng pin sạc.', 10, 2),
-  ('Ly sứ', 85000, 'https://placehold.co/400x300?text=Ly', 'Ly sứ có quai cầm.', 16, 3),
-  ('Ví da nam', 280000, 'https://placehold.co/400x300?text=Vi+da', 'Ví da bò thật, nhiều ngăn đựng thẻ.', 9, 4);
+  ('Áo khoác nhẹ', 350000, '/images/ao-khoac.jpg', 'Áo khoác có khóa kéo.', 6, 1),
+  ('Loa Bluetooth mini', 320000, '/images/loa-mini.jpg', 'Loa nhỏ gọn dùng pin sạc.', 10, 2),
+  ('Ly sứ', 85000, '/images/ly-su.jpg', 'Ly sứ có quai cầm.', 16, 3),
+  ('Ví da nam', 280000, '/images/vi-da.jpg', 'Ví da bò thật, nhiều ngăn đựng thẻ.', 9, 4);
 COMMIT;
