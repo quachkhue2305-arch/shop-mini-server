@@ -1,0 +1,13 @@
+{
+  "sqltools.connections": [
+    {
+      "name": "ShopMini (XAMPP)",
+      "driver": "MariaDB",
+      "server": "127.0.0.1",
+      "port": 3306,
+      "database": "shopmini",
+      "username": "quachkhue2305",
+      "askForPassword": true
+    }
+  ]
+}
