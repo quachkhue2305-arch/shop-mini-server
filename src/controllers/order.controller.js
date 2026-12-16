@@ -24,3 +24,7 @@ export async function getAll(req, res) {
 export async function changeStatus(req, res) {
   res.json(await Order.changeStatus(req.valid.params.id, req.valid.body.status));
 }
+
+export async function cancelOwnOrder(req, res) {
+  res.json(await Order.cancelOwnOrder(req.valid.params.id, req.user.id));
+}

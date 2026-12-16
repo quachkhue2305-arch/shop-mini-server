@@ -83,12 +83,21 @@ export async function findAll(status) {
   return rows;
 }
 
-export async function changeStatus(id, status) {
+export function cancelOwnOrder(id, userId) {
+  return changeStatus(id, "cancelled", userId);
+}
+
+export async function changeStatus(id, status, ownerId) {
   const conn = await pool.getConnection();
   try {
     await conn.beginTransaction();
-    const [[order]] = await conn.execute("SELECT status FROM orders WHERE id=? FOR UPDATE", [id]);
-    if (!order) throw new HttpError(404, "Không tìm thấy đơn hàng");
+    const [[order]] = await conn.execute("SELECT status, user_id FROM orders WHERE id=? FOR UPDATE", [id]);
+    if (!order || (ownerId !== undefined && order.user_id !== ownerId)) {
+      throw new HttpError(404, "Không tìm thấy đơn hàng");
+    }
+    if (ownerId !== undefined && !["pending", "confirmed", "cancelled"].includes(order.status)) {
+      throw new HttpError(409, "Đơn đã được giao cho đơn vị vận chuyển hoặc đã hoàn tất, nên không thể hủy.");
+    }
     if (order.status === "cancelled" && status !== "cancelled") {
       throw new HttpError(409, "Đơn đã hủy và đã hoàn kho");
     }

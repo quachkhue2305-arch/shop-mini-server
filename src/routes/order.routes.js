@@ -14,4 +14,5 @@ router.get("/:id", validate(idParamSchema, "params"), orderController.getById);
 
 router.get("/", requireRole("admin"), validate(statusQuery, "query"), orderController.getAll);
 router.patch("/:id/status", requireRole("admin"), validate(idParamSchema, "params"), validate(statusBody), orderController.changeStatus);
+router.patch("/:id/cancel", validate(idParamSchema, "params"), orderController.cancelOwnOrder);
 export default router;
