@@ -39,3 +39,25 @@ API đọc và ghi trực tiếp vào MySQL. Giao diện gọi /api/products qua
 Danh sách sản phẩm trả về `items`, `total`, `page` và `totalPages`. Tham số `sort` nhận `newest`, `price_asc` hoặc `price_desc`. Mỗi trang có tối đa 50 sản phẩm.
 
 Chạy các ví dụ trong `requests.http` bằng REST Client. Ảnh kết quả kiểm thử trên dữ liệu mẫu nằm trong [docs/lab6](docs/lab6).
+
+## Lab 8
+
+Thiết lập JWT_SECRET trong .env bằng một giá trị ngẫu nhiên dài ít nhất 32 ký tự. Node có thể tạo giá trị bằng lệnh:
+
+```powershell
+node -e "console.log(require('node:crypto').randomBytes(48).toString('hex'))"
+```
+
+Tạo tài khoản quản trị bằng `npm run create-admin -- <email> <mật-khẩu> "<họ tên>"`. Dùng email mới và mật khẩu có ít nhất 8 ký tự, có chữ và số. Tài khoản đăng ký qua web có vai trò khách hàng.
+
+| API | Quyền |
+| --- | --- |
+| POST /api/auth/register, POST /api/auth/login | Công khai |
+| GET /api/auth/me | Đã đăng nhập |
+| GET /api/products, GET /api/products/:id, GET /api/categories | Công khai |
+| POST, PUT, DELETE sản phẩm và PATCH tồn kho | Quản trị viên |
+| POST /api/orders, GET /api/orders/my | Đã đăng nhập |
+| GET /api/orders/:id | Chủ đơn hoặc quản trị viên |
+| GET /api/orders, PATCH /api/orders/:id/status | Quản trị viên |
+
+Client đưa người dùng về trang đăng nhập khi API xác nhận phiên đã hết hạn. Kết quả `npm audit` ngày 16/12/2026 là 0 lỗ hổng báo cáo ở cả frontend và backend. Không cần cập nhật bản vá từ lần kiểm tra này.

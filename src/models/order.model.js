@@ -110,3 +110,8 @@ export async function changeStatus(id, status) {
     conn.release();
   }
 }
+
+export async function findByUser(userId) {
+  const [rows] = await pool.execute("SELECT id, total, status, created_at AS createdAt FROM orders WHERE user_id = ? ORDER BY id DESC", [userId]);
+  return rows;
+}
