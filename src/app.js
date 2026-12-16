@@ -11,7 +11,7 @@ z.config(z.locales.vi());
 
 const app = express();
 
-app.use(cors());
+app.use(cors({ origin: (process.env.CLIENT_URL || "http://localhost:5173").split(",").map(url => url.trim()) }));
 app.use(express.json());
 
 app.get("/api/health", (req, res) => {
