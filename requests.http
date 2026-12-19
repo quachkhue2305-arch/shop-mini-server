@@ -1,70 +1,75 @@
-### Kiểm tra server
-GET http://localhost:4000/api/health
+@api = http://localhost:4000/api
 
-### Lấy tất cả sản phẩm
-GET http://localhost:4000/api/products
-
-### Tìm kiếm theo tên và danh mục
-GET http://localhost:4000/api/products?keyword=thun&category=Th%E1%BB%9Di%20trang
-
-### Lấy 1 sản phẩm
-GET http://localhost:4000/api/products/2
-
-### Thêm sản phẩm
-POST http://localhost:4000/api/products
-Content-Type: application/json
-
-{
-  "name": "Mũ lưỡi trai",
-  "price": 99000,
-  "category": "Phụ kiện",
-  "stock": 30
-}
-
-### Thêm sản phẩm sai dữ liệu (mong đợi 400)
-POST http://localhost:4000/api/products
-Content-Type: application/json
-
-{
-  "name": "",
-  "price": -5
-}
-
-### Sửa sản phẩm
-PUT http://localhost:4000/api/products/1
-Content-Type: application/json
-
-{
-  "price": 135000,
-  "stock": 10
-}
-
-### Xóa sản phẩm
-DELETE http://localhost:4000/api/products/6
-
-### Kiểm tra sau khi xóa
-GET http://localhost:4000/api/products/6
-
-### Đường dẫn sai
-GET http://localhost:4000/api/xyz
+### Trạng thái
+GET {{api}}/health
 
 ### Danh mục
-GET http://localhost:4000/api/categories
+GET {{api}}/categories
 
-### Đổi tồn kho
-PATCH http://localhost:4000/api/products/1/stock
+### Phân trang
+GET {{api}}/products?page=1&limit=4&sort=price_asc
+
+### Tìm không dấu
+GET {{api}}/products?keyword=ao
+
+### Lọc danh mục
+GET {{api}}/products?categoryId=1&sort=price_desc
+
+### Sai query (400)
+GET {{api}}/products?sort=abc&page=0
+
+### Sai dữ liệu (400)
+POST {{api}}/products
 Content-Type: application/json
 
-{"stock": 8}
+{"name":"A","price":-1}
 
-### Tồn kho âm
-PATCH http://localhost:4000/api/products/1/stock
+### Sai khóa ngoại (400)
+POST {{api}}/products
 Content-Type: application/json
 
-{"stock": -1}
+{"name":"Sản phẩm thử","price":1000,"categoryId":99}
 
-### Giá âm
-PUT http://localhost:4000/api/products/1
+### Sản phẩm thử riêng cho các thao tác sửa và xóa
+# @name newProduct
+POST {{api}}/products
 Content-Type: application/json
 
-{"price": -1}
+{"name":"Sản phẩm thử Lab 6","price":10000,"stock":10,"categoryId":1}
+
+### Chi tiết
+GET {{api}}/products/{{newProduct.response.body.$.id}}
+
+### Sửa
+PUT {{api}}/products/{{newProduct.response.body.$.id}}
+Content-Type: application/json
+
+{"name":"Sản phẩm thử Lab 6","price":12000,"stock":8,"categoryId":1}
+
+### Xóa sản phẩm thử
+DELETE {{api}}/products/{{newProduct.response.body.$.id}}
+
+### Đặt hàng (201)
+# @name newOrder
+POST {{api}}/orders
+Content-Type: application/json
+
+{"customerName":"Khách thử Lab 6","phone":"0900000000","address":"Địa chỉ thử Lab 6","items":[{"productId":1,"quantity":2},{"productId":4,"quantity":1}]}
+
+### Chi tiết đơn vừa tạo
+GET {{api}}/orders/{{newOrder.response.body.$.id}}
+
+### Đơn đang chờ
+GET {{api}}/orders?status=pending
+
+### Vượt tồn kho (409 nếu tồn dưới 50)
+POST {{api}}/orders
+Content-Type: application/json
+
+{"customerName":"Khách thử Lab 6","phone":"0900000000","address":"Địa chỉ thử Lab 6","items":[{"productId":2,"quantity":50}]}
+
+### Hủy đơn thử và hoàn kho
+PATCH {{api}}/orders/{{newOrder.response.body.$.id}}/status
+Content-Type: application/json
+
+{"status":"cancelled"}
