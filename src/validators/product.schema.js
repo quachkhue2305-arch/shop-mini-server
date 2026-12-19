@@ -10,6 +10,7 @@ export const productSchema = z.object({
 });
 
 export const productQuerySchema = z.object({
+  inStock: z.literal("1").optional(),
   keyword: z.string().trim().optional(),
   categoryId: z.coerce.number().int().positive().optional(),
   sort: z.enum(["newest", "price_asc", "price_desc"]).default("newest"),
